@@ -1,0 +1,13 @@
+{
+  "name": "mein-suite",
+  "version": "1.0.0",
+  "description": "Personal AI coding agent skill suite covering engineering workflow, frontend design, UI interaction, UX writing, technical SEO/security audit, shipping/ops, agent orchestration, and skill authoring.",
+  "author": {
+    "name": "Mein",
+    "url": "https://github.com/MeinHserhT"
+  },
+  "homepage": "https://github.com/MeinHserhT/mein-suite",
+  "repository": "https://github.com/MeinHserhT/mein-suite",
+  "license": "Apache-2.0",
+  "skills": "./skills"
+}
