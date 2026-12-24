@@ -2,16 +2,14 @@
 
 Personal, tightly distilled plugin suite for AI coding agents (**Antigravity** native plugin + **Claude Code** compatible). Install once globally to reuse across every project without duplicating files.
 
-## Included Skills (8)
+## Included Skills (6)
 
-`rules/AGENTS.md` stays compact (~1.6 KB) and routes each task to only the 1–3 skills that apply, keeping your context window focused.
+`rules/AGENTS.md` stays compact (~1.4 KB) and routes each task to only the 1–2 skills that apply, keeping your context window focused.
 
 | Skill | Version | Scope |
 |---|---|---|
 | [`mein-engineering-workflow`](skills/mein-engineering-workflow/SKILL.md) | `2.0.0` | Ponytail 6-rung minimalism, size-gated planning/TDD, systematic debugging, CodeGraph, evidence gate, 2-axis code review |
-| [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) | `6.0.0` | Surface Modes, Direction Contract, 3-Tier Anti-Slop, self-hosted fonts, motion, Modern Web Guidance, live CWV Cook Loop |
-| [`mein-ui-interaction`](skills/mein-ui-interaction/SKILL.md) | `1.0.0` | Component/data states, forms & validation timing, dialogs/overlays, keyboard/focus, responsive reflow, tables/charts, i18n hardening |
-| [`mein-ux-writing`](skills/mein-ux-writing/SKILL.md) | `1.0.0` | Fact sheet & register selection, headlines/CTAs, microcopy (forms/errors/states/confirmations), onboarding, 1st/2nd-gen AI tells |
+| [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) | `7.0.0` | Lean 5-rule UI/UX craft: living artifact, tactile atmosphere, domain instruments, direct manipulation & honest state, rendered ship-blocker gate |
 | [`web-seo-security-audit`](skills/web-seo-security-audit/SKILL.md) | `2.0.0` | Technical SEO, AI crawlers, CWV, WCAG 2.2 AA, AgentShield, and 43 web security vectors |
 | [`mein-ship-operate`](skills/mein-ship-operate/SKILL.md) | `1.0.0` | Pre-launch go/no-go gate, staged rollout & rollback thresholds, feature flags, CI/releases, API contracts, migrations, observability |
 | [`mein-agent-orchestration`](skills/mein-agent-orchestration/SKILL.md) | `1.0.0` | Subagent briefs, parallel dispatch, bounded review/fix loops, durable ledgers, context budget, phase boundaries, handoffs, worktrees |

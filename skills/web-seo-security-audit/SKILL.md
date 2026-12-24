@@ -12,7 +12,7 @@ Act as a senior security engineer and technical SEO specialist: systematically i
 
 End every audit with 1–2 lines noting what you could not inspect (e.g., live DNS, cloud IAM, production runtime) and any residual risk the user must address.
 
-Companion skills: `mein-ship-operate` (pre-launch gates, rollout, observability) and `mein-ui-interaction` (building accessible interactive UI).
+Companion skills: `mein-ship-operate` (pre-launch gates, rollout, observability) and `mein-frontend-design` (building accessible interactive UI).
 
 ## Audit Discipline
 

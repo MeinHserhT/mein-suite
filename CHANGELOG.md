@@ -2,6 +2,15 @@
 
 All notable changes to `mein-suite` are documented in this file.
 
+## [2.0.0] - 2026-12-24
+
+### Changed
+- Consolidated 3 UI/UX skills (44.6 KB combined) into a single lean [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) (`v7.0.0`, ~3.5 KB) distilled from blind-test findings and tactile interactive web references (*Well-Kept Secrets*, *Ming Shen Du*, *Cinderwatch*, *jalovectadeas.cz*) around 5 decision rules and a rendered desktop/mobile ship-blocker gate.
+- Updated `rules/AGENTS.md`, `README.md`, and `web-seo-security-audit` companion link to route all UI/UX work to `mein-frontend-design`.
+
+### Removed
+- `mein-ui-interaction` (`v1.0.0`) and `mein-ux-writing` (`v1.0.0`) — merged essential guarantees into `mein-frontend-design` (`v7.0.0`) and dropped over-broad bans, `1/1/1` low-energy defaults, and uninstalled CLI instructions.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added
