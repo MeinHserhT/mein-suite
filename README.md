@@ -2,16 +2,17 @@
 
 Personal, tightly distilled plugin suite for AI coding agents (**Antigravity** native plugin + **Claude Code** compatible). Install once globally to reuse across every project without duplicating files.
 
-## Included Skills (6)
+## Included Skills (7)
 
-`rules/AGENTS.md` stays compact (~1.4 KB) and routes each task to only the 1–2 skills that apply, keeping your context window focused.
+`rules/AGENTS.md` stays compact (~1.7 KB) and routes each task to only the 1–2 skills that apply, keeping your context window focused.
 
 | Skill | Version | Scope |
 |---|---|---|
-| [`mein-engineering-workflow`](skills/mein-engineering-workflow/SKILL.md) | `2.0.0` | Ponytail 6-rung minimalism, size-gated planning/TDD, systematic debugging, CodeGraph, evidence gate, 2-axis code review |
-| [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) | `7.0.0` | Lean 5-rule UI/UX craft: living artifact, tactile atmosphere, domain instruments, direct manipulation & honest state, rendered ship-blocker gate |
+| [`mein-engineering-workflow`](skills/mein-engineering-workflow/SKILL.md) | `2.1.0` | Ponytail 6-rung minimalism, size-gated planning/TDD, strangler slices, store-level queues, systematic debugging, CodeGraph, evidence gate, 2-axis code review |
+| [`mein-product-teardown`](skills/mein-product-teardown/SKILL.md) | `1.0.0` | Existing-app product & systems audit: silent state/sync bugs, scale ceilings, dormant code leverage, daily loop friction, subtraction, phased trade-off roadmap |
+| [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) | `7.1.0` | Lean 5-rule UI/UX craft: living artifact, tactile atmosphere, domain instruments & subtraction, coarse-pointer/hover manipulation, rendered ship-blocker gate |
 | [`web-seo-security-audit`](skills/web-seo-security-audit/SKILL.md) | `2.0.0` | Technical SEO, AI crawlers, CWV, WCAG 2.2 AA, AgentShield, and 43 web security vectors |
-| [`mein-ship-operate`](skills/mein-ship-operate/SKILL.md) | `1.0.0` | Pre-launch go/no-go gate, staged rollout & rollback thresholds, feature flags, CI/releases, API contracts, migrations, observability |
+| [`mein-ship-operate`](skills/mein-ship-operate/SKILL.md) | `1.1.0` | Pre-launch & bundle boundary gates, staged rollout & rollback thresholds, feature flags, CI/releases, API contracts, rules-before-client migrations, observability |
 | [`mein-agent-orchestration`](skills/mein-agent-orchestration/SKILL.md) | `1.0.0` | Subagent briefs, parallel dispatch, bounded review/fix loops, durable ledgers, context budget, phase boundaries, handoffs, worktrees |
 | [`mein-skill-authoring`](skills/mein-skill-authoring/SKILL.md) | `1.0.0` | Writing, distilling, merging, testing, and auditing `SKILL.md` and rules files |
 
