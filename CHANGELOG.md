@@ -2,6 +2,23 @@
 
 All notable changes to `mein-suite` are documented in this file.
 
+## [2.3.0] - 2026-12-25
+
+### Added
+- [`mein-workspace-architect`](skills/mein-workspace-architect/SKILL.md) (`v1.0.0`): plain-folder AI workspace architecture skill distilled from Interpretable Context Methodology (`RinDig/icm-architect`, `arXiv:2603.16021`), `microsoft/FreeHand` disk-backed slicing, and directory-level context boundaries — covers `L0–L4` hierarchy, per-folder `CONTEXT.md` (`Do NOT load` exclusions, disk-only `check.md` gates), `Build` & non-destructive `Restructure` (`_archive/`), and cold `Walk Test` (`<= 3` reads, `< ~8,000` tok/step).
+- [`skills/mein-frontend-design/references/motion-and-registries.md`](skills/mein-frontend-design/references/motion-and-registries.md): progressive-disclosure reference cataloging curated OSS UI/motion registries, `21ar/open-ui` sparse-checkout workflow & license caution, and runtime gotchas (`vaul`, `canvas-confetti`, `dotlottie-web`, `mask-position`).
+- [`skills/web-seo-security-audit/references/deep-security-audit.md`](skills/web-seo-security-audit/references/deep-security-audit.md): progressive-disclosure playbook for 6-phase coverage-ledger + adversarial-refutation audits, AI/MCP/cookie/CI supply-chain threats, and companion security tools.
+- [`docs/UPSTREAM_SYNC.md`](docs/UPSTREAM_SYNC.md): live-verified GitHub upstream & companion sync ledger (snapshot `2026-12-25`) with full URLs, licenses, release tags, HEAD SHAs, and a 1-line `gh api` refresh command.
+
+### Changed
+- [`mein-engineering-workflow`](skills/mein-engineering-workflow/SKILL.md) (`v2.2.0`): added outline-first slicing when `.codegraph/` is absent, directory-level runtime boundaries & footgun isolation, *code is memory* comment rationale (preserving `shortcut:` markers), plan-first feature gating, `Shift Left` / Poteto Pyramid deterministic trust order & phase-gated constraints, evidence receipts / scope-creep check, optional pre-execution safety hooks, trunk-vs.-leaf blast-radius review gradient + 3 pre-approval questions, and redacted local UI proof in PRs.
+- [`mein-agent-orchestration`](skills/mein-agent-orchestration/SKILL.md) (`v1.1.0`): added capability-gated scaffolding ("Crutch vs. Cage"), `Do NOT load` exclusions, disk-backed large-doc slicing, MCP/tool schema hygiene & timeouts, structured error-code branching, competing implementations (`arena`), proactive subtask-boundary pruning, tiered screenshot-to-subagent cache hygiene, and cold-reader secret-stripped handoffs.
+- [`mein-ship-operate`](skills/mein-ship-operate/SKILL.md) (`v1.2.0`): added *Merge is not launch* post-merge discipline, optional independent PR review + bounded scheduled PR babysitting lanes (never auto-merging), and explicit *migrate callers, then delete legacy APIs* guidance.
+- [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) (`v7.3.0`): added reference-first & named physical motion patterns (compositor-only, banning `mask-position` in filter chains), declarative CSS `grid-template-areas` with mobile-first native CSS nesting and WCAG 1.3.2/2.4.3 focus order check, ordered refinement cadence (`Diagnose → Fix → Style → Motion → Polish last`), and ¼× slow-mo animation QA.
+- [`web-seo-security-audit`](skills/web-seo-security-audit/SKILL.md) (`v2.1.0`): added multi-phase ledger & adversarial refutation reference + written-ROE boundary, WCAG 2.2 SC 1.3.2/2.4.3 Grid/Flexbox focus check, expanded `#35` (pre-install `SKILL.md`/MCP scan, un-sandboxed harnesses, `Cookie = Key` / ban `browser_cookie3`) and `#40` (registry name-squatting, self-hosted tarballs, AI-triggered GitHub Actions).
+- [`mein-skill-authoring`](skills/mein-skill-authoring/SKILL.md) (`v1.1.0`): added deterministic-first surface priority, capability-aware scaffolding, explicit `Not covered` boundaries, `agy plugin validate --strict` & cross-OS script portability checks, single-edit `Executor → Analyst → Mutator` eval loop, tool-backed `install.md`/`doctor` hygiene, and single-source `@AGENTS.md` pointer sync.
+- Updated `rules/AGENTS.md` (8 skills + explicit `Not covered` line), `README.md`, and `.claude-plugin/plugin.json` for `v2.3.0`.
+
 ## [2.2.0] - 2026-12-25
 
 ### Changed

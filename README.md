@@ -2,19 +2,20 @@
 
 Personal, tightly distilled plugin suite for AI coding agents (**Antigravity** native plugin + **Claude Code** compatible). Install once globally to reuse across every project without duplicating files.
 
-## Included Skills (7)
+## Included Skills (8)
 
-`rules/AGENTS.md` stays compact (~1.7 KB) and routes each task to only the 1–2 skills that apply, keeping your context window focused.
+`rules/AGENTS.md` stays compact (~2.3 KB) and routes each task to only the 1–2 skills that apply, keeping your context window focused.
 
 | Skill | Version | Scope |
 |---|---|---|
-| [`mein-engineering-workflow`](skills/mein-engineering-workflow/SKILL.md) | `2.1.0` | Ponytail 6-rung minimalism, size-gated planning/TDD, strangler slices, store-level queues, systematic debugging, CodeGraph, evidence gate, 2-axis code review |
+| [`mein-engineering-workflow`](skills/mein-engineering-workflow/SKILL.md) | `2.2.0` | Ponytail 6-rung minimalism, outline-first slicing, Shift Left deterministic lint, phase-gated constraints, plan-first feature gating, strangler slices, TDD, debugging, CodeGraph, blast-radius & evidence-gated PR review |
 | [`mein-product-teardown`](skills/mein-product-teardown/SKILL.md) | `1.0.0` | Existing-app product & systems audit: silent state/sync bugs, scale ceilings, dormant code leverage, daily loop friction, subtraction, phased trade-off roadmap |
-| [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) | `7.2.0` | Lean 6-rule UI/UX craft: living artifact, tactile atmosphere, domain instruments & subtraction, coarse-pointer/hover manipulation, 5 data states (loading/empty/error/overflow/loaded) & forms, rendered ship-blocker gate |
-| [`web-seo-security-audit`](skills/web-seo-security-audit/SKILL.md) | `2.0.0` | Technical SEO, AI crawlers, CWV, WCAG 2.2 AA, AgentShield, and 43 web security vectors |
-| [`mein-ship-operate`](skills/mein-ship-operate/SKILL.md) | `1.1.0` | Pre-launch & bundle boundary gates, staged rollout & rollback thresholds, feature flags, CI/releases, API contracts, rules-before-client migrations, observability |
-| [`mein-agent-orchestration`](skills/mein-agent-orchestration/SKILL.md) | `1.0.0` | Subagent briefs, parallel dispatch, bounded review/fix loops, durable ledgers, context budget, phase boundaries, handoffs, worktrees |
-| [`mein-skill-authoring`](skills/mein-skill-authoring/SKILL.md) | `1.0.0` | Writing, distilling, merging, testing, and auditing `SKILL.md` and rules files |
+| [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) | `7.3.0` | Lean 6-rule UI/UX craft: living artifact, reference-first & named physical motion (compositor-only, ¼× QA), declarative CSS Grid (`grid-template-areas`), domain instruments & subtraction, coarse-pointer/hover manipulation, 5 data states & forms, rendered ship-blocker gate + [`references/motion-and-registries.md`](skills/mein-frontend-design/references/motion-and-registries.md) |
+| [`web-seo-security-audit`](skills/web-seo-security-audit/SKILL.md) | `2.1.0` | Technical SEO, AI crawlers, CWV, WCAG 2.2 AA (incl. Grid/Flexbox tab order), AgentShield, MCP/cookie/supply-chain hygiene, 43 web security vectors + [`references/deep-security-audit.md`](skills/web-seo-security-audit/references/deep-security-audit.md) |
+| [`mein-ship-operate`](skills/mein-ship-operate/SKILL.md) | `1.2.0` | Pre-launch & bundle boundary gates, merge-is-not-launch discipline, staged rollout & rollback thresholds, feature flags, CI/releases, bounded PR babysitting, migrate-then-delete API contracts, migrations, observability |
+| [`mein-agent-orchestration`](skills/mein-agent-orchestration/SKILL.md) | `1.1.0` | Capability-aware scaffolding, subagent briefs with `Do NOT load`, disk-backed large-doc slicing, MCP schema hygiene, parallel dispatch, competing arenas, structured error branching, bounded review/fix loops, proactive context pruning, cold-reader handoffs, worktrees |
+| [`mein-workspace-architect`](skills/mein-workspace-architect/SKILL.md) | `1.0.0` | Plain-folder AI workspace architecture (ICM): 5-layer context hierarchy (`L0–L4`), per-folder `CONTEXT.md`, non-destructive `Restructure` (`_archive/`), disk-only `check.md` gates, and cold `Walk Test` (`<= 3` reads, `< ~8k` tok/step) |
+| [`mein-skill-authoring`](skills/mein-skill-authoring/SKILL.md) | `1.1.0` | Writing, distilling, merging, testing (`Executor → Analyst → Mutator`), packaging, and maintaining `SKILL.md` and single-source `AGENTS.md` rules files |
 
 ## Install
 
@@ -85,6 +86,6 @@ Checks `plugin.json`, `.claude-plugin/plugin.json`, `rules/AGENTS.md` size and r
 
 ## Attribution & License
 
-Distilled from upstream open-source skill collections: `obra/superpowers`, `affaan-m/ECC`, `addyosmani/agent-skills`, `mattpocock/skills`, `dietrichgebert/ponytail`, `colbymchenry/codegraph`, `pbakaus/impeccable`, `Leonxlnx/taste-skill`, `miqdadbadjuber/anti-slop`, `nextlevelbuilder/ui-ux-pro-max-skill`, `google-gemini/demolab` (`gemini-frontend-design`), and `GoogleChrome/modern-web-guidance`.
+Distilled from upstream open-source skill collections and research: `obra/superpowers`, `affaan-m/ECC`, `addyosmani/agent-skills`, `mattpocock/skills`, `dietrichgebert/ponytail`, `colbymchenry/codegraph`, `pbakaus/impeccable`, `Leonxlnx/taste-skill`, `miqdadbadjuber/anti-slop`, `nextlevelbuilder/ui-ux-pro-max-skill`, `google-gemini/demolab` (`gemini-frontend-design`), `GoogleChrome/modern-web-guidance`, `RinDig/icm-architect`, `microsoft/FreeHand`, `cursor/plugins` (`pstack`), `cloudflare/security-audit-skill`, `trailofbits/skills`, `anthropics/defending-code-reference-harness`, `kenryu42/cc-safety-net`, `INK-Q/agy-fast`, `earendil-works/pi`, `Shubhamsaboo/awesome-llm-apps`, `Panniantong/Agent-Reach`, `21ar/open-ui`, `Jakubantalik/transitions.dev`, and companion registries tracked with full URLs and HEAD SHAs in [`docs/UPSTREAM_SYNC.md`](docs/UPSTREAM_SYNC.md).
 
 Licensed under the [Apache License 2.0](LICENSE).

@@ -2,8 +2,8 @@
 name: mein-skill-authoring
 description: 'Rules for writing, distilling, merging, testing, and maintaining agent skill files, rules files (AGENTS.md, GEMINI.md, CLAUDE.md), and prompts. Use when creating or editing a SKILL.md, merging upstream skills into an existing one, auditing a skill set for overlap or staleness, or deciding whether guidance belongs in a skill, a rules file, or a script.'
 metadata:
-  author: Mein (distilled from obra/superpowers writing-skills, mattpocock/skills writing-for-agents, addyosmani/agent-skills skill-anatomy and evals, affaan-m/ECC skill-stocktake and rules-distill, miqdadbadjuber/anti-slop, Antigravity customization docs)
-  version: 1.0.0
+  author: Mein (distilled from obra/superpowers writing-skills, mattpocock/skills writing-for-agents, addyosmani/agent-skills skill-anatomy and evals, affaan-m/ECC skill-stocktake and rules-distill, miqdadbadjuber/anti-slop, microsoft/FreeHand, RinDig/icm-architect, INK-Q/agy-fast, EricTechPro/super-board, Shubhamsaboo/awesome-llm-apps, Panniantong/Agent-Reach, SnailSploit/Claude-Red, Antigravity customization docs)
+  version: 1.1.0
 license: Apache-2.0
 ---
 # Mein Skill Authoring & Distillation
@@ -12,12 +12,16 @@ Act as an editor for an agent reader: every line must change what the agent does
 
 End with 1–2 lines: which claims you did not verify against their source, and whether the skill was tested on an agent.
 
+Companions: `mein-workspace-architect` for plain-folder AI workspace layouts and `CONTEXT.md` design; `mein-agent-orchestration` for subagent briefs and multi-agent control loops.
+
 ## 1. Skill, Rule, Script, or Nothing
 
 - **When a skill earns its place:** A non-obvious, reusable procedure the agent would get wrong without it. Not for one-offs, well-documented standard practice, or anything the agent can find by looking: record only the unwritten convention, the reason behind a choice, and the gotcha no config confesses.
 - **Search first:** A focused edit to an existing skill beats a new directory; behavior that can be composed from existing skills gets no new skill.
-- **Pick the surface:** Rules file (`AGENTS.md` / `GEMINI.md`) for always-on project conventions, stated as principles (anything that applies in one session out of ten costs context in the other nine). Skill for on-demand workflows with commands and examples. Script, lint rule, hook, or CI job for anything mechanical: if a regex or validator can enforce it, automate it; a script costs no context, only its output does.
-- **Antigravity specifics:** Workspace skills live in `.agents/skills/<name>/SKILL.md`, global ones under `~/.gemini/config/`, and the workspace wins a name clash. Only `name` and `description` are loaded until a skill is activated. Each rules file is capped at 24,000 bytes.
+- **Pick the surface (deterministic first):** Enforce guarantees from highest reliability to lowest: `code/schema/API → static analysis/lint/script → automated test/validator → skill or rules prompt → human review`. Rules files (`AGENTS.md` / `GEMINI.md`) hold always-on project conventions stated as principles (anything that applies in one session out of ten costs context in the other nine). Skills hold on-demand workflows with commands and examples. Scripts, lint rules, hooks, or CI jobs own anything mechanical: if a regex or validator can enforce it, automate it; a script costs no context, only its output does.
+- **Match scaffolding to actual failure:** Prefer clear goals, tool contracts, and 1–2 hard invariants over rigid step-by-step cages that constrain capable models and inflate per-turn tokens. Add detailed procedural scaffolding only where baseline runs demonstrably fail.
+- **State explicit boundaries (`Not covered`):** For suites and routers, explicitly note adjacent workflows that are out of scope and require dedicated or external tools so agents do not overstretch a skill past its remit.
+- **Antigravity & packaging specifics:** Workspace skills live in `.agents/skills/<name>/SKILL.md`, global ones under `~/.gemini/config/`, and the workspace wins a name clash. Only `name` and `description` are loaded until a skill is activated. Each rules file is capped at 24,000 bytes. When the `agy` CLI is installed, verify with `agy plugin validate --strict` before `agy plugin enable <name>`. For companion install/conversion scripts, test cross-OS portability: avoid GNU-only `rsync` flags that fail on macOS `openrsync`, and keep exact path casing so case-sensitive Linux filesystems never break (`Skills/` vs. `skills/`).
 
 ## 2. Frontmatter
 
@@ -52,14 +56,17 @@ End with 1–2 lines: which claims you did not verify against their source, and 
 - **Baseline first:** Run the task in a fresh context without the skill, then with it. If the baseline does not show the failure, there is nothing to fix; if agents already succeed without a piece of guidance, prune it.
 - **Trigger test:** At least 3 prompts that should activate the skill and 2 that should not, worded differently from the description. Descriptions that heavily overlap a sibling skill cause misfires.
 - **Behavior test:** 3 or more scenarios. For discipline rules add pressure (time, sunk cost, authority), record the agent's rationalizations verbatim, and close each loophole in the text. Activation is stochastic, so run 5+ repetitions per variant and read every flagged run.
+- **Single-edit optimization loop (`Executor → Analyst → Mutator`):** For repeatable evals, grade runs on binary pass/fail criteria (`Executor`), diagnose failing runs into a concrete failure category (`Analyst`), then apply **one** surgical edit to the skill (`Mutator`) — keep only mutations that improve pass rate without regressions, and revert anything flat or worse.
 - **Re-test after every edit,** including small wording changes.
 
 ## 7. Maintain
 
 - **Audit after adding skills or on a schedule:** For each skill check overlap with other skills and with the rules file, freshness of tool names, CLI flags, and APIs, and whether it is actually used. Verdict: `Keep` / `Improve` / `Update` / `Retire` / `Merge into <name>` (a merge names the target and the content to move). Missing usage data is never evidence for retiring, and retiring or deleting needs the owner's confirmation.
 - **Fight sediment:** Without pruning, a skill only accumulates. Point flag detail to `--help` instead of copying it, and replace superseded advice rather than layering new rules on top.
+- **Tool-backed setup & pre-flight hygiene:** When a skill depends on external CLIs, packages, or authenticated services, keep setup instructions (`install.md` or README) non-mutating by default (dry-run or explicit user confirmation before writing config/credentials), split health checks into offline zero-network diagnostics (`doctor`) and live connectivity probes (`check`), and specify canonical install URLs or pinned hashes to guard against package-registry name-squatting.
 
 ## 8. Rules Files & Agent Prompts
 
 - **Rules files** hold principles and project facts, link rather than restate, and stay small enough to load every session; commands and examples live in skills.
+- **Single-source cross-harness pointers:** Maintain one canonical root `AGENTS.md` (aiming under ~60 lines for pure routers) and link secondary harness entrypoints (`CLAUDE.md`, `GEMINI.md`) via 1-line pointer includes (`@AGENTS.md` or `@./AGENTS.md`) instead of duplicating rules across files.
 - **Briefs and prompts for other agents** follow the same wording rules; see `mein-agent-orchestration` for what a brief must contain.

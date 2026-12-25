@@ -2,8 +2,8 @@
 name: mein-ship-operate
 description: 'Release and operations discipline: pre-launch gate, staged rollout with advance/hold/roll-back thresholds, rollback plans, feature flags, CI gates, versioning and changelogs, API contracts and idempotency, zero-downtime migrations and deprecations, and observability (logs, metrics, traces, alerts). Use when shipping, releasing, deploying, migrating data or schemas, deprecating code, designing an API contract, or adding monitoring.'
 metadata:
-  author: Mein (distilled from addyosmani/agent-skills, affaan-m/ECC, obra/superpowers, dietrichgebert/ponytail, mattpocock/skills)
-  version: 1.1.0
+  author: Mein (distilled from addyosmani/agent-skills, affaan-m/ECC, obra/superpowers, dietrichgebert/ponytail, mattpocock/skills, cursor/plugins pstack, John Kim, Shubhamsaboo/awesome-llm-apps)
+  version: 1.2.0
 license: Apache-2.0
 ---
 # Mein Ship & Operate
@@ -24,6 +24,7 @@ Companion skills: `mein-engineering-workflow` (building and reviewing the change
 
 ## 2. Rollout & Rollback
 
+- **Merge is not launch:** Treat merging code behind a dark flag as only the first milestone; budget dedicated post-merge time for code cleanup, independent audit, UI/motion polish, and staged flag ramp rather than declaring launch at merge.
 - **Staged rollout behind a flag:** Staging (full suite + manual smoke test) → production with the flag OFF → team only (watch 24h) → canary at 5% (watch 24–48h) → 25% → 50% → 100% → watch for 1 week, then remove the flag.
 - **Advance / hold / roll back at each stage:**
 
@@ -44,6 +45,7 @@ Companion skills: `mein-engineering-workflow` (building and reviewing the change
 
 - **Branches and commits:** Branches live 1–3 days and `main` stays deployable; name them `feature/…`, `fix/…`, `chore/…`, or `refactor/…` and delete them after merge. Commit message: `<type>: <short description>` (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`) plus a body that explains why, not what.
 - **CI gates, in order:** lint → typecheck → unit → build → integration → e2e → dependency audit → bundle size. Speed the pipeline up once it passes 10 minutes. Pass workflow inputs through `env`, never inline in `run:`; pin third-party actions to commit SHAs.
+- **Automated PR review & bounded PR babysitting (optional):** Pair automated independent PR review bots (governed by repo `AGENTS.md` focusing on high-severity correctness/security risks) with bounded scheduled or goal-driven PR triage loops that check CI failures, review comments, and merge conflicts, sorting PRs into clear human lanes (`Ready to merge` / `Needs a look` / `Couldn't test`). Never auto-merge into `main` without explicit approval.
 - **Releases:** `MAJOR.MINOR.PATCH`; `git tag -a v1.4.0 -m "Release 1.4.0"` then `git push origin v1.4.0`; derive the version from the tag; changelog grouped `Added / Changed / Fixed / Deprecated / Removed / Security`, newest first.
 - **Stale docs:** Decide whether a doc is current from version control (which changed last, the doc or the code), not from how confident it sounds.
 - **Parse, do not eyeball:** `git status --porcelain=v1`, `git diff --numstat`, `gh … --json <fields>`; `rg` exit 1 means no match and 2 means error. A parseable status never authorizes `add`, `commit`, `push`, or history rewriting.
@@ -59,7 +61,7 @@ Companion skills: `mein-engineering-workflow` (building and reviewing the change
 
 - **Additive first, destructive last and alone:** Never rename or drop a column in place. Expand → dual-write → batched backfill → switch reads → contract in a later deploy. Run the `down` migration before merging.
 - **Rules and validators before client:** When additive fields are enforced by external allowlists (Firestore Security Rules `hasOnly`, RLS policies, edge schema validators), deploy the permissive additive rules and run a schema-parity check *before* shipping client code that writes those fields; keep legacy fields readable for backward compatibility.
-- **Deprecation order:** Build the replacement → announce it (status, replacement, removal date, reason, migration guide) → migrate consumers one at a time → remove only after verifying zero active usage in metrics, logs, and dependency analysis.
+- **Deprecation order (migrate callers, then delete legacy APIs):** Build the replacement → announce it (status, replacement, removal date, reason, migration guide) → migrate all callers one at a time → delete legacy APIs only after verifying zero active usage in metrics, logs, and dependency analysis.
 - **Churn rule:** If you own what is being deprecated, you migrate its users or ship backward-compatible updates that need no migration. Never announce a deprecation and leave users to work it out.
 - **Patterns:** Strangler (route traffic to the new system incrementally), adapter (old interface over the new implementation), feature-flag migration (0 → 10 → 50 → 100%).
 - **Zombie code:** No commits in 6+ months but active consumers means it needs an owner or a removal plan.
