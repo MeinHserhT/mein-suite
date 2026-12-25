@@ -2,6 +2,12 @@
 
 All notable changes to `mein-suite` are documented in this file.
 
+## [2.2.0] - 2026-12-25
+
+### Changed
+- Upgraded [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) to `v7.2.0` with Section 5 (**Design All Five Data States**) distilled from Sajid's *"The UI Screens You Forgot to Design"*: anti-flash loading & zero-CLS skeletons, safe optimistic updates & dimmed refresh, `null` vs `[]` state modeling & 3-way empty states, scoped/partial error recovery with persistent indicators, resilient form submission/validation, and overflow/missing-data/flex-truncation/pluralization safeguards.
+- Updated `rules/AGENTS.md`, `README.md`, and `.claude-plugin/plugin.json` for `v2.2.0`.
+
 ## [2.1.0] - 2026-12-25
 
 ### Added

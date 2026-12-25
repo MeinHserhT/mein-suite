@@ -8,7 +8,7 @@ Project-level `DESIGN.md`, `CONSTRAINTS.md`, `GLOSSARY.md`, and ADRs override ge
 |---|---|
 | Planning, coding, refactoring, TDD, debugging, code review, Ponytail, CodeGraph | `mein-engineering-workflow` |
 | Analyzing an existing app for high-impact upgrades, silent bugs, scale bottlenecks, or product roadmap | `mein-product-teardown` |
-| UI/UX design, layout, typography, atmosphere, domain instruments, interaction states, copy, desktop/mobile ship-blocker gate | `mein-frontend-design` |
+| UI/UX design, layout, typography, atmosphere, domain instruments, loading/empty/error/overflow states, forms, copy, ship-blocker gate | `mein-frontend-design` |
 | Technical SEO, CWV/WCAG 2.2 AA audit, 43-vector security audit, AgentShield | `web-seo-security-audit` |
 | Go/no-go gate, staged rollout, rollback, feature flags, CI/release, API contracts, migrations, observability | `mein-ship-operate` |
 | Subagents, parallel tasks, multi-step plan execution, review loops, context budget, handoffs, worktrees | `mein-agent-orchestration` |

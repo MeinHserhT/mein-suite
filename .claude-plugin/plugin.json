@@ -1,6 +1,6 @@
 {
   "name": "mein-suite",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Personal AI coding agent skill suite covering engineering workflow, product teardown, frontend design, technical SEO/security audit, shipping/ops, agent orchestration, and skill authoring.",
   "author": {
     "name": "Mein",
