@@ -3,7 +3,7 @@ name: mein-ship-operate
 description: 'Release and operations discipline: pre-launch gate, staged rollout with advance/hold/roll-back thresholds, rollback plans, feature flags, CI gates, versioning and changelogs, API contracts and idempotency, zero-downtime migrations and deprecations, and observability (logs, metrics, traces, alerts). Use when shipping, releasing, deploying, migrating data or schemas, deprecating code, designing an API contract, or adding monitoring.'
 metadata:
   author: Mein (distilled from addyosmani/agent-skills, affaan-m/ECC, obra/superpowers, dietrichgebert/ponytail, mattpocock/skills)
-  version: 1.0.0
+  version: 1.1.0
 license: Apache-2.0
 ---
 # Mein Ship & Operate
@@ -19,6 +19,7 @@ Companion skills: `mein-engineering-workflow` (building and reviewing the change
 - **Go / no-go gate:** Review passed; tests, types, lint, and build green with no warnings; dependency audit shows no critical or high vulnerabilities; no secrets in the diff; a health-check endpoint responds; and **a written rollback plan exists**. An open Critical finding means NO-GO unless the user explicitly accepts the risk.
 - **Change impact (cross-module or irreversible changes):** Map Code → Data → Interfaces → Tests → Docs → Release from real imports, not directory names; mark unknowns `unverified`; a missing rollback is a blocker; afterwards compare the actual diff with the declared scope.
 - **Local green is not target acceptance:** Report verification on the deployed target separately from local checks. Never run tests against shared or production resources.
+- **Bundle boundary proof:** When a route or guest path promises zero heavy SDK downloads (auth, database, analytics), verify the compiled build manifest (for example, `.next/app-build-manifest.json` or bundle stats) reports zero leaked chunks rather than relying on `import` inspection alone.
 - **Human gates:** Stop and ask before auth changes, destructive migrations, payments, deletions, deploys, and anything touching secrets. A hedged reply ("looks reasonable", "I guess") is not approval.
 
 ## 2. Rollout & Rollback
@@ -57,6 +58,7 @@ Companion skills: `mein-engineering-workflow` (building and reviewing the change
 ## 5. Migrations & Deprecation
 
 - **Additive first, destructive last and alone:** Never rename or drop a column in place. Expand → dual-write → batched backfill → switch reads → contract in a later deploy. Run the `down` migration before merging.
+- **Rules and validators before client:** When additive fields are enforced by external allowlists (Firestore Security Rules `hasOnly`, RLS policies, edge schema validators), deploy the permissive additive rules and run a schema-parity check *before* shipping client code that writes those fields; keep legacy fields readable for backward compatibility.
 - **Deprecation order:** Build the replacement → announce it (status, replacement, removal date, reason, migration guide) → migrate consumers one at a time → remove only after verifying zero active usage in metrics, logs, and dependency analysis.
 - **Churn rule:** If you own what is being deprecated, you migrate its users or ship backward-compatible updates that need no migration. Never announce a deprecation and leave users to work it out.
 - **Patterns:** Strangler (route traffic to the new system incrementally), adapter (old interface over the new implementation), feature-flag migration (0 → 10 → 50 → 100%).

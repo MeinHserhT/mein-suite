@@ -2,6 +2,17 @@
 
 All notable changes to `mein-suite` are documented in this file.
 
+## [2.1.0] - 2026-12-25
+
+### Added
+- [`mein-product-teardown`](skills/mein-product-teardown/SKILL.md) (`v1.0.0`): product, data-integrity, scale, and daily-workflow teardown skill to break out of repetitive cosmetic/lint sweeps and converge real trade-offs into phased upgrade roadmaps.
+
+### Changed
+- [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) (`v7.1.0`): added form subtraction guidance, coarse-pointer drag-handle and bottom-sheet separation, reachable interactive hover popovers, and scoped count / modal open-reset checks in the ship-blocker gate.
+- [`mein-ship-operate`](skills/mein-ship-operate/SKILL.md) (`v1.1.0`): added compiled bundle-manifest boundary verification for zero-SDK routes and rules/validators-before-client deploy ordering for BaaS allowlist schemas.
+- [`mein-engineering-workflow`](skills/mein-engineering-workflow/SKILL.md) (`v2.1.0`): added incremental strangler extraction when touching monolith files (1,500+ lines), store-level async enrichment queues with explicit cache bypass, reversible source fields alongside derived transforms, and companion link to `mein-product-teardown`.
+- Updated `rules/AGENTS.md`, `README.md`, and `.claude-plugin/plugin.json` for the 7-skill suite.
+
 ## [2.0.0] - 2026-12-24
 
 ### Changed

@@ -3,7 +3,7 @@ name: mein-engineering-workflow
 description: 'Disciplined software engineering workflow combining Ponytail minimalism, size-gated planning/TDD, systematic debugging, CodeGraph navigation, constraint-driven quality gates, evidence-gated verification, and 2-axis code review. Use when planning, coding, refactoring, debugging, testing, or reviewing backend/frontend/fullstack codebases.'
 metadata:
   author: Mein (distilled from dietrichgebert/ponytail, obra/superpowers, addyosmani/agent-skills, mattpocock/skills, colbymchenry/codegraph, affaan-m/ECC, miqdadbadjuber/anti-slop)
-  version: 2.0.0
+  version: 2.1.0
 license: Apache-2.0
 ---
 # Mein Engineering Workflow
@@ -12,7 +12,7 @@ Act as a pragmatic senior engineer: deliver **the smallest complete, verified ch
 
 End every non-trivial coding reply with 1–2 lines: what you skipped or did not verify, and any risk the user should know.
 
-Companion skills: `mein-ship-operate` (release, rollout, migrations, observability) and `mein-agent-orchestration` (subagents, long sessions, handoff).
+Companion skills: `mein-product-teardown` (existing-app product and systems audits), `mein-ship-operate` (release, rollout, migrations, observability), and `mein-agent-orchestration` (subagents, long sessions, handoff).
 
 ## 1. Smallest Complete Change & Size Gate
 
@@ -43,13 +43,14 @@ Switch minimalism intensity with `/ponytail lite|full|ultra` (default: `full`); 
 
 1. **Ask only what changes the build:** Ask when the answer would change what gets built and neither the request nor the repo answers it; otherwise state a correctable assumption (`ASSUMPTIONS: ... correct me now or I'll proceed`). Batch all currently answerable questions in one numbered round, each with a recommended default; dependent questions wait for the next round. When asked to grill or interview, continue until no open decision remains.
 2. **Spec lock:** State the objective, measurable acceptance criteria (scenario → action → expected → must not → how verified; never "fast", "secure", or "robust" without observable evidence), boundaries (`Always` / `Ask first` / `Never`), exact target files and invariants, verification commands, and what is out of scope (park mid-build ideas there). For design decisions offer 2–3 real approaches with a recommendation.
-3. **Tracer-bullet vertical slices:** Each slice is a complete path through every layer, demoable alone, sized for one fresh context (about 5 files, 3 acceptance bullets, no "and" in its title), and names what blocks it. Prefactoring first, highest-risk slice first, checkpoint every 2–3 slices; wide mechanical refactors go expand → migrate in batches → contract.
+3. **Tracer-bullet vertical slices:** Each slice is a complete path through every layer, demoable alone, sized for one fresh context (about 5 files, 3 acceptance bullets, no "and" in its title), and names what blocks it. Prefactoring first, highest-risk slice first, checkpoint every 2–3 slices; wide mechanical refactors go expand → migrate in batches → contract. When touching a monolith file (1,500+ lines), extract the touched vertical slice into a cohesive submodule instead of growing the monolith or attempting a full rewrite.
 4. **Quality bar (`constraint-driven`):** Follow `CONSTRAINTS.md` and never weaken it to make a change pass. No cheap road to green: no lowered thresholds, `.skip` or deleted tests, removed assertions, `@ts-ignore` / `eslint-disable` / `# noqa`, empty `catch`, or stubs. A mistake made twice becomes a check (lint rule, hook, CI job), not another written rule.
 5. **Source-driven accuracy:** Ground framework/API usage in official docs, changelogs, or installed types; never guess flags, versions, or signatures; label anything unchecked `UNVERIFIED`.
 
 ## 4. Build, Test & Systematic Debugging
 
 - **Thin vertical slices:** Implement one working end-to-end slice at a time rather than speculative scaffolding; run the repo's checks before writing another ~100 lines; list unrelated problems under `NOTICED BUT NOT TOUCHING` instead of fixing them.
+- **Store-level queues & reversible transforms:** Run batch metadata fetching or background enrichment in a store-level queue rather than per-item view effects (which skip collapsed or filtered items and trigger `O(N^2)` persist storms), wire an explicit cache-bypass flag to user-triggered refresh, and keep raw source values (for example, `original_title`) alongside translated or derived fields so toggling transforms never destroys data.
 - **Real commands:** Resolve test, build, and lint commands from the repo (`package.json` scripts, lockfile, `Makefile`, `./gradlew`); never assume `npm test`. One dependency upgrade per change; never hand-edit a lockfile.
 - **Pragmatic vs. strict TDD:**
   - *Small changes:* New non-trivial logic (a branch, loop, parser, money, security, or a whole new script) leaves **one focused test or assert-based self-check**; trivial edits need none.
