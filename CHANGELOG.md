@@ -2,6 +2,35 @@
 
 All notable changes to `mein-suite` are documented in this file.
 
+## [2.3.0] - 2026-12-25
+
+### Added
+- [`mein-workspace-architect`](skills/mein-workspace-architect/SKILL.md) (`v1.0.0`): plain-folder AI workspace architecture (`L0–L4` context hierarchy, 5 structural forms, per-folder `CONTEXT.md` contracts with `Do NOT load` exclusions, disk-observable `check.md` gates, Build & non-destructive Restructure into `_archive/`, and cold `Walk Test`).
+- Progressive-disclosure `references/*.md` playbooks (12 files, one level deep) across 5 skills, cutting default `SKILL.md` load across the 7 existing skills by ~45% (`77.3 KB → 42.6 KB`) while keeping deep playbooks on demand:
+  - `mein-engineering-workflow`: `references/planning-and-tdd.md`, `references/debugging.md`, `references/code-review.md`
+  - `mein-agent-orchestration`: `references/execution-and-review.md`, `references/session-and-worktrees.md`
+  - `web-seo-security-audit`: `references/seo-cwv-a11y.md`, `references/security-vectors.md`, `references/deep-security-audit.md`
+  - `mein-ship-operate`: `references/production-rollout-observability.md`, `references/api-contracts.md`
+  - `mein-frontend-design`: `references/data-states.md`, `references/motion-and-registries.md`
+- `## Shared Guardrails` (including explicit `Not covered` scope boundaries) in [`rules/AGENTS.md`](rules/AGENTS.md) under a Hybrid Defense-in-Depth model compatible with both Antigravity and standalone Claude Code installs.
+- [`docs/UPSTREAM_SYNC.md`](docs/UPSTREAM_SYNC.md): verified GitHub upstream and companion repository sync ledger.
+
+### Changed
+- Refactored all 7 existing skills around Single Source of Truth (SSoT) ownership, concrete size/scope gates, stack-agnostic principles, harness-neutral wording, and scannable bullet density:
+  - [`mein-engineering-workflow`](skills/mein-engineering-workflow/SKILL.md) (`v2.2.0`): unified 3-tier size gate, Shift-Left deterministic quality bar & phase-gated constraints, fast-path vs. full systematic debugging, fresh evidence receipts, blast-radius PR review triage, repo-native Git branching with solo `main` escape hatch, harness-neutral minimalism modes (replacing `/ponytail`), absorbed git-freshness doc check and porcelain parsing, and generalized batch/reversible-transform principles.
+  - [`mein-agent-orchestration`](skills/mein-agent-orchestration/SKILL.md) (`v1.1.0`): 4-tier delegation gate, capability-gated scaffolding, `Do NOT load` brief exclusions, disk-backed large-doc slicing, MCP/tool hygiene, structured external error branching, competing implementations (`arena`), consolidated execution/adversarial-review and session/worktree references, harness-neutral phase boundaries (replacing `/clear`, `/compact`, `/context`, `/status`), and cross-platform temp handoffs (`$TMPDIR`/`%TEMP%`).
+  - [`web-seo-security-audit`](skills/web-seo-security-audit/SKILL.md) (`v2.1.0`): report-only default with explicit fix mode, Tier 1/Tier 2 scope gate, explicit written ROE probing, 7 stack-gated security vector domains (expanded `v#35` pre-install skill/MCP audit, sandbox hooks & `Cookie = Key`; expanded `v#40` name-squatting, `.tgz` tarballs & AI-triggered CI), 6-phase ledger/refutation reference, harness-neutral CWV tracing, reconciled WCAG `24×24` CSS px floor vs. mobile `44px` target, and pruned low-value SEO fluff.
+  - [`mein-ship-operate`](skills/mein-ship-operate/SKILL.md) (`v1.2.0`): Tier 1 (solo/MVP) vs. Tier 2 (production) release gates, *Merge is not launch* rollout discipline, migrate-callers-then-delete deprecations, paradigm-neutral API contracts, generalized compiled build/bundle verification and validators-before-writers rollout order, and deduplicated Git/CI security rules.
+  - [`mein-frontend-design`](skills/mein-frontend-design/SKILL.md) (`v7.3.0`): interactive-app vs. marketing/docs archetype gate, compositor-only motion craft + curated registries (`references/motion-and-registries.md`), scope-gated 5 data states (`references/data-states.md`), Grid Tab-order & pre-mounted `role="status"` checks, scope + browserless environment gate for rendered checks, and generalized touch/hover and data-reconciliation rules.
+  - [`mein-product-teardown`](skills/mein-product-teardown/SKILL.md) (`v1.1.0`): de-overfitted stack-agnostic data-integrity, caching/sync, and scale lenses; deduplicated touch/hover, form subtraction, and monolith strangler handoffs.
+  - [`mein-skill-authoring`](skills/mein-skill-authoring/SKILL.md) (`v1.1.0`): deterministic-first surface priority, match-scaffolding-to-failure, explicit `Not covered` boundaries, cross-OS script portability, progressive-disclosure criteria (`> 2 KB` / branch-specific, ToC `> 80` lines), observable default + escape-hatch wording, 3-tier pragmatic testing + `Executor → Analyst → Mutator` loop, anti-sediment gate, and single-source `@AGENTS.md` pointers.
+- Upgraded [`scripts/validate.py`](scripts/validate.py) with `references/` depth/link/orphan/ToC/budget checks, generalized `mein-*`/`web-*` companion-ref validation, bidirectional `rules/AGENTS.md` sync, prose line-length density and soft size warnings, folded `>-` YAML description support, `metadata.version` semver enforcement, and `CHANGELOG.md` version drift checks.
+- Updated [`rules/AGENTS.md`](rules/AGENTS.md), [`README.md`](README.md), [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), and [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (`references/*.md` install parity smoke checks) for `v2.3.0`.
+
+### Fixed
+- Resolved the internal `npx --yes` / `@latest` scanner contradiction in `web-seo-security-audit` (installed/pinned tools only; `--telemetry=false` inline for optional modernization scan).
+- Resolved conflicting `main`-branch commit rules between `mein-engineering-workflow` and `mein-agent-orchestration`.
+
 ## [2.2.0] - 2026-12-25
 
 ### Changed

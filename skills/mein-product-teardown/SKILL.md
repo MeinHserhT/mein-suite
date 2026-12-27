@@ -1,49 +1,50 @@
 ---
 name: mein-product-teardown
-description: 'Product, data-integrity, and daily-workflow teardown for existing web apps and tools. Surfaces silent state bugs, scale/sync bottlenecks, dormant code capabilities, input loss, and high-leverage upgrades or subtractions, then converges trade-offs into phased slices. Use when asked to analyze an existing app, propose the best improvements, plan a major upgrade roadmap, or break out of repetitive polish sweeps.'
+description: 'Product, data-integrity, scale, and daily-workflow teardown for existing apps and tools. Use when asked to analyze an existing codebase for high-impact upgrades, surface silent state or sync bugs, cut low-value complexity, or plan a phased upgrade roadmap.'
 metadata:
   author: Mein
-  version: 1.0.0
+  version: 1.1.0
 license: Apache-2.0
 ---
 # Mein Product & Systems Teardown
 
-Act as a principal product engineer auditing a live codebase for step-change improvements: trace real user loops and data paths end to end, cut low-value complexity, and rank upgrades by daily impact rather than checklist noise.
+Audit a live codebase as a principal engineer: trace user loops and data paths end to end, cut low-value complexity, and rank upgrades by daily impact over checklist noise.
 
-End every teardown with 1–2 lines: which subsystems or user paths you did not inspect, and which open product trade-offs still need the user's call.
-
-Companion skills: `mein-engineering-workflow` (executing approved phases), `mein-frontend-design` (UI craft and mobile/desktop ship-blocker gate), `mein-ship-operate` (rules-before-client schema deploys and rollout), and `web-seo-security-audit` (compliance, SEO, and 43-vector security checks).
+Companions: `mein-engineering-workflow`, `mein-frontend-design`, `mein-ship-operate`, `web-seo-security-audit`.
 
 ## 1. Break Out of Cosmetic Ruts
 
-- **Check recent history first:** Run `git log -n 15 --oneline` before proposing anything. Do not pitch another round of spacing, meta tags, ARIA labels, or lint cleanup unless a specific defect blocks a core user task; route pure compliance sweeps to `web-seo-security-audit`.
-- **Evidence over invention:** Ground every finding in an actual `file:line` read from this repo. Never pitch generic AI wrappers, vanity dashboards, or unrequested abstractions detached from how the app stores and moves data.
-- **Treat subtraction as an upgrade:** Before adding a screen, field, or setting, identify rarely edited inputs, redundant controls, or dead modes that can be removed cleanly while preserving backward compatibility for existing stored data.
+- **Check history first:** Run `git log -n 15 --oneline`. Skip spacing, meta, ARIA, or lint sweeps unless blocking a core task; route compliance sweeps to `web-seo-security-audit`.
+- **Evidence over invention:** Cite `file:line` per finding. Skip AI wrappers, vanity dashboards, or abstractions detached from real data flows.
+- **Subtraction is an upgrade:** Before adding screens, fields, or settings, flag rarely edited inputs, redundant controls, or dead modes removable without breaking stored data (see `mein-frontend-design` for form minimalism).
 
 ## 2. Systems, Data Integrity & Scale Lens
 
-Inspect the state store, persistence/sync layer, import/export parsers, auth lifecycle, and background queues before designing new UX. Probe four high-yield classes:
+Inspect stores, persistence/sync, parsers, auth, and background jobs before proposing UX changes:
 
-- **Silent state corruption:** Deduplication or merges that overwrite sparse ordering indexes; backup/import parsers that clamp coordinates or slice by UTF-16 `.length` instead of UTF-8 byte limits enforced by backend rules; optimistic writes missing rollback in `catch`; and orphaned data during guest-to-account linking or account deletion (including OAuth reauthentication).
-- **Offline & sync resilience:** UI mutations awaiting remote acks when persistent local cache is active; self-deadlocking `inFlight` create maps; cold-boot cache listeners blocked behind online-only seeding; two-way preference sync write-back loops; and Service Workers that fail to warm active chunks or force mid-session `skipWaiting()`.
-- **Read/write amplification & scale ceilings:** Eager subscriptions to cold/archived partitions (prefer active-set query + aggregate count + lazy load); redundant existence reads before creating fresh CSPRNG IDs; reopening IndexedDB per write instead of pooling one connection; `O(N^2)` full-state serialization inside batch loops; and unwindowed lists of hundreds of interactive items.
-- **Dormant leverage:** Inventory helpers, flags, or domain heuristics already in the codebase but unwired from UI or server routes (unused cache-bypass flags, auto-grouping matchers, tag collectors); wiring proven dormant logic beats building new machinery.
+- **Silent corruption:** Trace writes, merges, imports, and auth transitions:
+  - Merges/dedup clobbering ordering or metadata; parsers truncating or mismatching limits (e.g., chars vs. UTF-8 bytes).
+  - Optimistic writes missing rollback; orphaned records on account linking, migration, or deletion.
+- **Async, cache & sync** *(when present)*: Spot UI blocking on remote acks, duplicate-submit deadlocks, cold-start hydration blocked by online work, sync loops, and stale-asset reload hazards (e.g., cache/SW invalidation).
+- **Amplification & scale:** Spot super-linear work or eager cold loads:
+  - Unbounded queries fetching archived records instead of active sets + lazy pagination; unvirtualized large lists.
+  - Redundant pre-flight reads, per-write connection churn (e.g., reopening DB/IndexedDB), and `O(N^2)` serialization or N+1 loops.
+- **Dormant leverage:** Inventory unwired helpers, flags, parsers, or heuristics (e.g., cache-bypass flags, classifiers, batch helpers); wiring proven logic beats building anew.
 
 ## 3. Daily User Loop & Ergonomics Lens
 
-Trace the app's three core loops end to end (*capture/import → organize/find → consume/clean up*) on desktop and mobile:
+Trace core loops (e.g., *create/import → organize/find → act/clean up*) end to end across viewports:
 
-- **Lossy ingestion:** Verify whether pasting, dragging, bookmarking, or importing files strips titles, nesting, or metadata, or fails silently on common real-world sources.
-- **Touch vs. pointer conflicts:** Check for card-wide drag listeners hijacking mobile scroll, long-press timers longer than drag activation delays, cramped multi-button touch cards that belong in one overflow bottom sheet, and desktop hover overlays that obscure titles or trap clicks behind `pointer-events-none`.
-- **Reversibility & privacy-first exits:** Check whether destructive actions (including deleting nested containers) have unified undo preserving original timestamps, whether filtering/focus/views work without mutating canonical order, and whether sharing or exporting can stay serverless (for example, compressed URL `#fragment` or standalone file) without weakening database security rules.
-- **Form minimalism:** Flag manual edit fields that automation already populates reliably; prefer a read-only metadata preview plus an explicit one-click refresh (`bypassCache`) while keeping legacy fields readable.
+- **Lossy input:** Check if paste, upload, import, sync, or drag-and-drop silently drops hierarchy, formatting, or metadata, or fails silently on messy inputs.
+- **Input & viewport friction:** Audit desktop/touch flows for gesture conflicts, cramped controls, or obscured actions; delegate touch/hover and five-state fixes to `mein-frontend-design`.
+- **Reversibility & exits:** Verify destructive actions (including bulk/nested deletes) have metadata-preserving undo, views never mutate canonical order, and export/sharing stays portable and least-privilege (e.g., client-side export when server storage is unneeded).
 
 ## 4. Converge via Trade-Offs & Phased Roadmap
 
-- **Interview on policy, not trivia:** Batch only decisions that change product behavior or data contracts (uniqueness scope, field subtraction, serverless vs. stored sharing, schema additions) into concise numbered trade-offs with a recommended default. Stop once no open decision blocks architecture.
-- **Sequence independent phases:**
-  1. *Phase 1 — Integrity, Schema & Scale:* silent bugs, additive schema/rules (noting rules-before-client order), offline/sync resilience, and scale fixes.
-  2. *Phase 2 — Core Daily Workflow:* lossless ingestion, store-level enrichment queues, organization/filtering views, and unified undo.
-  3. *Phase 3 — Speed, Mobile & Sharing:* touch ergonomics, quick-capture flows, power-user search/shortcuts, and sharing/export.
-- **Incremental strangler extraction:** For every monolith file touched (1,500+ lines), name the cohesive submodule to extract alongside the slice so each phase shrinks the monolith without a rewrite.
-- **Completion criterion:** Every proposal item specifies the `file:line` root cause or user loop friction, the concrete behavioral change, backward-compatibility constraints, and the exact automated plus rendered browser check that verifies it.
+- **Policy, not trivia:** Batch only decisions changing behavior or data contracts (e.g., uniqueness, field removal, sharing/storage, schema) into numbered trade-offs with defaults.
+- **Independent phases** *(adapt to repo; drop inapplicable phases)*:
+  1. *Phase 1 — Integrity, Schema & Scale:* silent bugs, additive schemas (safe rollout via `mein-ship-operate`), sync resilience, scale wins.
+  2. *Phase 2 — Core Workflow:* lossless input, background work, search/organization views, undo.
+  3. *Phase 3 — Ergonomics, Speed & Portability:* input/responsive polish, shortcuts, latency, export/sharing.
+- **Execution handoff:** Split approved phases into vertical slices; delegate slice sizing and monolith extraction to `mein-engineering-workflow`.
+- **Completion criterion:** Cite each item's `file:line`, behavior change, compatibility constraint, and verification check (test, query/trace, or rendered UI check). Close with open trade-offs needing user input.

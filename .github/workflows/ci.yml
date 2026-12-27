@@ -35,14 +35,20 @@ jobs:
             git checkout -B ci-smoke
             BRANCH="ci-smoke"
           fi
+          SRC_REFS="$(find skills -path '*/references/*.md' | wc -l)"
+          test "$SRC_REFS" -ge 1
+
           HOME="$TMP_HOME" MEIN_SUITE_REPO="$PWD" bash install.sh --ref "$BRANCH"
           test -f "$TMP_HOME/.gemini/config/plugins/mein-suite/plugin.json"
           test -f "$TMP_HOME/.gemini/config/plugins/mein-suite/rules/AGENTS.md"
+          test "$(find "$TMP_HOME/.gemini/config/plugins/mein-suite/skills" -path '*/references/*.md' | wc -l)" -eq "$SRC_REFS"
           HOME="$TMP_HOME" MEIN_SUITE_REPO="$PWD" bash install.sh --ref "$BRANCH"
+          test "$(find "$TMP_HOME/.gemini/config/plugins/mein-suite/skills" -path '*/references/*.md' | wc -l)" -eq "$SRC_REFS"
           HOME="$TMP_HOME" bash install.sh --uninstall
           test ! -e "$TMP_HOME/.gemini/config/plugins/mein-suite"
 
           MEIN_SUITE_REPO="$PWD" bash install.sh --workspace "$TMP_WS" --ref "$BRANCH"
           test -f "$TMP_WS/.agents/plugins/mein-suite/plugin.json"
+          test "$(find "$TMP_WS/.agents/plugins/mein-suite/skills" -path '*/references/*.md' | wc -l)" -eq "$SRC_REFS"
           bash install.sh --workspace "$TMP_WS" --uninstall
           test ! -e "$TMP_WS/.agents/plugins/mein-suite"
