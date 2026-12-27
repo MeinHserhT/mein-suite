@@ -1,65 +1,67 @@
 ---
 name: mein-skill-authoring
-description: 'Rules for writing, distilling, merging, testing, and maintaining agent skill files, rules files (AGENTS.md, GEMINI.md, CLAUDE.md), and prompts. Use when creating or editing a SKILL.md, merging upstream skills into an existing one, auditing a skill set for overlap or staleness, or deciding whether guidance belongs in a skill, a rules file, or a script.'
+description: 'Rules for writing, distilling, merging, testing, and maintaining agent skill files, rules files (AGENTS.md, GEMINI.md, CLAUDE.md), and prompts. Use when creating or editing a SKILL.md, merging upstream skills, auditing overlap or staleness, or placing guidance in a skill, rule, or script.'
 metadata:
   author: Mein (distilled from obra/superpowers writing-skills, mattpocock/skills writing-for-agents, addyosmani/agent-skills skill-anatomy and evals, affaan-m/ECC skill-stocktake and rules-distill, miqdadbadjuber/anti-slop, Antigravity customization docs)
-  version: 1.0.0
+  version: 1.1.0
 license: Apache-2.0
 ---
 # Mein Skill Authoring & Distillation
 
-Act as an editor for an agent reader: every line must change what the agent does, and every cited command must still be true.
+Edit for an agent reader: every line must change behavior, and every cited command must remain true.
 
-End with 1–2 lines: which claims you did not verify against their source, and whether the skill was tested on an agent.
+Companions: `mein-workspace-architect` (plain-folder `CONTEXT.md` layouts) and `mein-agent-orchestration` (subagent briefs and multi-agent control loops).
 
 ## 1. Skill, Rule, Script, or Nothing
 
-- **When a skill earns its place:** A non-obvious, reusable procedure the agent would get wrong without it. Not for one-offs, well-documented standard practice, or anything the agent can find by looking: record only the unwritten convention, the reason behind a choice, and the gotcha no config confesses.
-- **Search first:** A focused edit to an existing skill beats a new directory; behavior that can be composed from existing skills gets no new skill.
-- **Pick the surface:** Rules file (`AGENTS.md` / `GEMINI.md`) for always-on project conventions, stated as principles (anything that applies in one session out of ten costs context in the other nine). Skill for on-demand workflows with commands and examples. Script, lint rule, hook, or CI job for anything mechanical: if a regex or validator can enforce it, automate it; a script costs no context, only its output does.
-- **Antigravity specifics:** Workspace skills live in `.agents/skills/<name>/SKILL.md`, global ones under `~/.gemini/config/`, and the workspace wins a name clash. Only `name` and `description` are loaded until a skill is activated. Each rules file is capped at 24,000 bytes.
+- **Earn its place:** Codify only non-obvious, reusable procedures agents miss unaided. Skip one-offs, standard practice, and repo-readable facts; record conventions, rationale, and gotchas.
+- **Search first:** Edit an existing skill before creating a directory; composable behavior gets no new skill.
+- **Pick the surface (deterministic first):** Prefer `code/schema → lint/script → automated test/validator → skill or rules prompt → human review`. Always-on rules hold universal principles (1-in-10 rules tax 9 sessions); skills hold on-demand workflows; scripts/CI enforce mechanical checks at zero prompt cost.
+- **Match scaffolding to failure:** Prefer clear goals, tool contracts, and 1–2 hard invariants over rigid step-by-step cages that constrain capable models; add procedural scaffolding only where baselines demonstrably fail.
+- **Explicit boundaries (`Not covered`):** For suites and routers, name adjacent out-of-scope workflows so agents do not overstretch a skill past its remit.
+- **Packaging & portability:** Harnesses load only `name` + `description` until activation; workspace overrides global (e.g., Antigravity `.agents/skills/` vs. `~/.gemini/config/`, 24 KB rule cap; Claude Code loads `./skills` unless rules are linked). Test companion install scripts cross-OS (avoid GNU-only `rsync` flags on macOS `openrsync`, keep exact path casing for Linux).
 
 ## 2. Frontmatter
 
-- **`name`:** Lowercase letters, digits, and hyphens; matches the directory; at most 64 characters. A published name is a compatibility identifier, so do not rename casually.
-- **`description`:** Third person, at most 1,024 characters (aim well under 500). Say what the skill is for, then concrete `Use when…` triggers in the words a user would type. Never summarize the workflow: an agent may follow the description instead of reading the body. Write it as an inline or folded (`>-`) scalar, never a literal `|` block.
-- **Keys:** Keep top-level keys to `name`, `description`, `license`, and `metadata`; put `author`, `version`, and vendor-specific keys under `metadata`, since some validators reject anything else.
+- **`name`:** Lowercase letters, digits, hyphens matching directory (`<= 64` chars). Published names are compatibility IDs—avoid casual renames.
+- **`description`:** Third person, `<= 1,024` chars (target `<= 380`). State purpose + `Use when…` triggers distinct from siblings. Never summarize the workflow. Use single-quoted inline or folded (`>-`), never `|`.
+- **Keys:** Top-level keys only `name`, `description`, `license`, `metadata`; place `author`, `version` (semver), and vendor keys under `metadata`.
 
-## 3. Size & Structure
+## 3. Size, Density & Progressive Disclosure
 
-- **Budget:** An on-demand skill stays under 20,000 bytes and 500 lines (`wc -c`, `wc -l`); anything loaded every session stays under about 500 words.
-- **Progressive disclosure:** Inline what every branch needs; push behind a pointer what only some branches reach. Move reference material of 100+ lines into `references/` (one level deep, with a table of contents), keep inline code under about 50 lines, and move deterministic steps into `scripts/` invoked through an interpreter.
-- **Order:** Role and outcome first, then the process, verification last. Every step ends on a completion criterion the agent can check.
+- **Target vs. cap:** Target **3–8 KB** (`~450–1,100` words) for `SKILL.md` core (cap: `20,000` B / `500` lines); always-on rules `< 500` words (`~2–3 KB`). Keep bullets scannable (`1–3` sentences, `<= 320` chars/line)—never stuff paragraphs.
+- **Progressive disclosure:** Keep decision rules, size gates, and invariants in `SKILL.md`. Offload branch checklists, catalogs, templates, or micro-specs (`> 2 KB`, `> 50–80` lines, or subset-only) into one-level-deep `references/<topic>.md`.
+- **Reference hygiene:** Start `references/*.md` with `When to read:` and add `## Contents` when `> 80` lines. Link internal files via `references/<file>.md`; link companion skills by slug only (no cross-skill paths). Keep inline code `< 50` lines.
+- **Order:** Role and outcome first, process next, verification last; end each step on a checkable criterion.
 
 ## 4. Wording
 
-- **State the target positively** ("write one-line comments") so the banned behavior is never spoken; keep a prohibition only as a hard guardrail, paired with its positive target.
-- **Match the form to the failure:** A rule skipped under pressure gets a prohibition plus the rationalizations it must resist; wrong-shaped output gets a recipe or template; an omitted element gets a required slot; conditional behavior gets "when X, do Y" on an observable condition.
-- **No nuance clauses:** "Don't X unless it matters" reopens the negotiation. Give one default with a named escape hatch.
-- **Specific and checkable:** "Run `npm test`" beats "verify the tests". Use numbers, thresholds, and exact commands; one term per concept throughout; one excellent example rather than several mediocre ones. Tables for reference, numbered lists for linear steps, flowcharts only for non-obvious branching.
-- **Cut no-ops:** Delete any whole sentence that would not change the agent's behavior versus its default, including general coding advice. Keep the text model-neutral: no model names, versions, private tool names, or time-sensitive statements. No `TODO`, `WIP`, or `proposed` in a file that ships.
+- **Positive target:** State what to do ("write one-line comments") so banned behavior is not primed; pair hard bans with their positive target.
+- **Match form to failure:** Skipped rules get bans + rationalizations; wrong shape gets a template; omitted parts get required slots; conditional rules get "when X, do Y" on an observable trigger.
+- **Default + observable gate:** Replace vague hedges ("unless it matters") AND blind bans with one default plus a named escape hatch or size gate (e.g., *minor edit → fast path; multi-file feature → full gate*).
+- **Specific & checkable:** Concrete commands and thresholds beat vague verbs. Use one term per concept, one sharp example, tables for matrices, numbered steps, flowcharts only for non-obvious branching.
+- **Generalize past one repo:** Never codify one codebase's stack quirks, paths, or one-off bugs as universal rules; distill the principle and mark examples `(e.g., ...)`.
+- **Cut no-ops & stay neutral:** Delete lines that do not alter default behavior. Avoid model names, era-specific limits, private tools, harness-specific or unregistered slash commands, and `TODO`/`WIP`/`proposed`.
 
-## 5. Distilling & Merging Upstream Sources
+## 5. Distilling & Merging Sources
 
-- **Read the source as it is today:** Upstream projects rename commands and change numbers, so read the current files rather than relying on memory. Copy every command, flag, file name, and threshold character for character, and check behavior claims against the vendor's current documentation or the primary standard.
-- **One source of truth per meaning:** Merge overlapping rules into one line ("already covered" counts even when worded differently). Never duplicate content between skills; name the companion skill instead.
-- **Port the idea, not the packaging:** Adapt to local conventions and strip upstream branding, harness-specific tool names, and dependency assumptions. Mark anything that needs an upstream tool as optional ("when installed").
-- **Never change policy silently:** Separate factual corrections (a renamed command, a wrong threshold) from policy differences (how strict to be). Apply the first; list the second and let the owner decide. Settle wording disputes by running the skill on an agent, not by debate.
-- **Record provenance:** Credit sources in `metadata.author`, bump `metadata.version` on every change, and say which statements you could not trace to a source.
+- **Read live sources:** Check current files over memory, copy commands/flags verbatim, verify claims against primary docs.
+- **One source of truth:** Merge overlapping rules into one home ("already covered" counts across wording). Never duplicate across skills; name the companion slug.
+- **Port idea, not packaging:** Strip branding, harness tools/commands, and dependency assumptions; mark optional tools `(when installed)`.
+- **No silent policy shifts:** Apply factual fixes directly; surface policy trade-offs to the owner. Settle wording disputes by agent testing.
+- **Provenance:** Credit sources in `metadata.author`, bump `metadata.version`, and note claims unverified against primary sources.
 
-## 6. Test Before Trusting
+## 6. Test Before Trusting (Pragmatic Tiers)
 
-- **Baseline first:** Run the task in a fresh context without the skill, then with it. If the baseline does not show the failure, there is nothing to fix; if agents already succeed without a piece of guidance, prune it.
-- **Trigger test:** At least 3 prompts that should activate the skill and 2 that should not, worded differently from the description. Descriptions that heavily overlap a sibling skill cause misfires.
-- **Behavior test:** 3 or more scenarios. For discipline rules add pressure (time, sunk cost, authority), record the agent's rationalizations verbatim, and close each loophole in the text. Activation is stochastic, so run 5+ repetitions per variant and read every flagged run.
-- **Re-test after every edit,** including small wording changes.
+Scale testing to risk and report the tier run (or note behavior testing unverified):
 
-## 7. Maintain
+- **Tier 1 — Structural & smoke** *(wording, dedup, `references/` moves, typos)*: Run `scripts/validate.py` (or repo validator) for frontmatter, budgets, links, and syntax; spot-check 1 prompt if triggers changed.
+- **Tier 2 — Targeted eval** *(new workflow, trigger rewrite, merge)*: Test 3+ positive and 2+ negative prompts phrased away from the description, plus 1–2 fresh baseline-vs-skill runs; prune rules baseline passes.
+- **Tier 3 — Pressure & multi-run** *(new discipline rules)*: Run baseline vs. skill on 3+ pressured scenarios (time, sunk cost, authority), log rationalizations verbatim, repeat 3–5+ runs for stochastic behavior.
+- **Single-edit eval loop (`Executor → Analyst → Mutator`):** For repeatable Tier 2/3 evals, grade binary pass/fail, diagnose failures into a concrete category, then apply one surgical edit—keep only net gains without regressions.
 
-- **Audit after adding skills or on a schedule:** For each skill check overlap with other skills and with the rules file, freshness of tool names, CLI flags, and APIs, and whether it is actually used. Verdict: `Keep` / `Improve` / `Update` / `Retire` / `Merge into <name>` (a merge names the target and the content to move). Missing usage data is never evidence for retiring, and retiring or deleting needs the owner's confirmation.
-- **Fight sediment:** Without pruning, a skill only accumulates. Point flag detail to `--help` instead of copying it, and replace superseded advice rather than layering new rules on top.
+## 7. Maintain & Fight Sediment
 
-## 8. Rules Files & Agent Prompts
-
-- **Rules files** hold principles and project facts, link rather than restate, and stay small enough to load every session; commands and examples live in skills.
-- **Briefs and prompts for other agents** follow the same wording rules; see `mein-agent-orchestration` for what a brief must contain.
+- **Pre-addition gate:** Before adding a post-mortem rule, check: (1) does a skill own it? (merge), (2) is it repo/stack-specific? (put in repo rules), (3) does it push `SKILL.md` past `~5–8 KB`? (offload to `references/` or prune first).
+- **Periodic stocktake:** Audit overlap, freshness, and value (`Keep` / `Improve` / `Update` / `Retire` / `Merge into <name>` naming target + content). Missing usage data never justifies retiring; deletion needs owner approval.
+- **Cross-harness rules & drift:** Maintain one canonical `AGENTS.md` (`< ~60` lines for pure routers) and link sibling entrypoints (`CLAUDE.md`, `GEMINI.md`) via 1-line `@AGENTS.md` pointers instead of duplicating rules. Point flags to `--help`; worker briefs follow these rules (`mein-agent-orchestration`).
