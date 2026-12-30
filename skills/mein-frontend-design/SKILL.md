@@ -52,6 +52,6 @@ Companions: `mein-engineering-workflow`, `mein-product-teardown`, `web-seo-secur
 - **New page, layout change, or data-backed feature:** Inspect rendered **desktop (`1440x900`)** and **mobile (`390x844`)** and fix failures. Without a browser tool, run static CSS/DOM checks and report `visual: unverified`—never fabricate a pass.
   1. **Zero collisions/clipping:** No overlapping nav/badges, truncated outputs/units, clipped bars, broken flex ellipsis, or horizontal overflow.
   2. **Honest math & counts:** Totals, deltas, and rates match live data (no `NaN` or mixed fallbacks); filtered counts stay distinct from global totals.
-  3. **Build-time a11y & motion:** `>= 4.5:1` contrast, `:focus-visible`, native semantics, `>= 44px` mobile targets (exceeding the `24x24px` WCAG 2.2 AA floor in `web-seo-security-audit`), Tab order matching visual Grid order, pre-mounted `role="status"` live regions, non-color cues, `prefers-reduced-motion`.
+  3. **Build-time a11y & motion:** `>= 4.5:1` contrast, `:focus-visible`, native semantics, `>= 44px` mobile targets (exceeding the `24x24px` WCAG 2.2 AA floor in `web-seo-security-audit`), Tab order matching visual Grid order, pre-mounted `role="status"` live regions, non-color cues.
   4. **Applicable states:** Verify §5 states and confirm dialogs reset on open transitions without wiping active edits.
 - Name verified viewports/checks (or `visual: unverified`) when closing.

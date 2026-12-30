@@ -38,7 +38,7 @@ gh api repos/<owner>/<repo> --jq '{stars:.stargazers_count, license:.license.spd
 
 | Repository | Stars | License | Latest Tag | HEAD SHA | Last Push | Companion Skill & Sync Notes |
 |---|---:|---|---|---|---|---|
-| [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | 7,968 | Custom | — | `fbd2aee` | 2026-12-24 | `mein-frontend-design` — 0-dep CSS transitions (`prefers-reduced-motion`) |
+| [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) | 7,968 | Custom | — | `fbd2aee` | 2026-12-24 | `mein-frontend-design` — 0-dep CSS transitions |
 | [Jakubantalik/Libraries.dev](https://github.com/Jakubantalik/Libraries.dev) | 5,640 | MIT | `voice-glow@0.2.0` | `3ea7a87` | 2026-12-24 | `mein-frontend-design` — AI UI micro-interaction packages |
 | [legions-developer/evilcharts](https://github.com/legions-developer/evilcharts) | 3,357 | MIT | — | `4c2dd7c` | 2026-10-29 | `mein-frontend-design` — Animated `shadcn/ui` charts (Recharts/ECharts) |
 | [starc007/ui-components](https://github.com/starc007/ui-components) (`beUI`) | 2,290 | MIT | `v0.2.0` | `11c8d54` | 2026-12-25 | `mein-frontend-design` — Web + React Native UI components + MCP/skill |

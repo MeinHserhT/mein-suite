@@ -44,7 +44,7 @@ When to read: Auditing or hardening Technical SEO, AI crawler policy, Core Web V
   - *Forms & reflow:* Accessible auth allowing paste/password managers (3.3.8), no redundant entry (3.3.7), personal-field `autocomplete` (1.3.5), 320 CSS px reflow (1.4.10), 200% resize (1.4.4), announced status messages (4.1.3).
 - **Target-size note:** `24x24` CSS px is the WCAG 2.2 AA floor (SC 2.5.8); for `>= 44px` mobile touch ergonomics, see `mein-frontend-design`.
 - **Pinned scanners:** Run installed `axe <url> --exit` (from `@axe-core/cli`; `axe-core` ships no CLI) and `pa11y <url>`, or a reviewed `@<version>` pin after approval—never auto-install unpinned packages.
-- **Manual limits:** Automated tools catch ~1/3 of WCAG issues and never prove conformance. Test keyboard, 200% zoom, forced colors, and `prefers-reduced-motion` by hand; cite the criterion per finding; mark screen-reader claims `manual` unless tested with a named browser and AT.
+- **Manual limits:** Automated tools catch ~1/3 of WCAG issues and never prove conformance. Test keyboard, 200% zoom, and forced colors by hand; cite the criterion per finding; mark screen-reader claims `manual` unless tested with a named browser and AT.
 
 ## 5. Links & Opt-In Extras
 
